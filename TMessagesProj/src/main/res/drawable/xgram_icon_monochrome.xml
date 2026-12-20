@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Xgram launcher icon foreground: bold X with a speech-bubble tail -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M58.7,67.2 L69.5,67.2 L61.8,78.1 Z"
+        android:fillColor="#000000" />
+    <path
+        android:pathData="M38.5,37.7 L69.5,70.3 M69.5,37.7 L38.5,70.3"
+        android:strokeColor="#000000"
+        android:strokeWidth="8.9"
+        android:strokeLineCap="round" />
+</vector>
