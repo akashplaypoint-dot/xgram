@@ -238,6 +238,7 @@ public class SharedConfig {
     public static boolean saveIncomingPhotos;
     public static boolean allowScreenCapture;
     public static boolean ghostMode;
+    public static boolean keepDeletedMessages;
     public static int lastPauseTime;
     public static boolean isWaitingForPasscodeEnter;
     public static boolean useFingerprintLock = true;
@@ -456,6 +457,7 @@ public class SharedConfig {
                 editor.putBoolean("walletUseFingerprintLock", walletUseFingerprintLock);
                 editor.putBoolean("allowScreenCapture", allowScreenCapture);
                 editor.putBoolean("ghostMode", ghostMode);
+                editor.putBoolean("keepDeletedMessages", keepDeletedMessages);
                 editor.putString("pushString2", pushString);
                 editor.putInt("pushType", pushType);
                 editor.putBoolean("pushStatSent", pushStatSent);
@@ -536,6 +538,7 @@ public class SharedConfig {
             walletUseFingerprintLock = preferences.getBoolean("walletUseFingerprintLock", true);
             allowScreenCapture = preferences.getBoolean("allowScreenCapture", false);
             ghostMode = preferences.getBoolean("ghostMode", false);
+            keepDeletedMessages = preferences.getBoolean("keepDeletedMessages", false);
             lastLocalId = preferences.getInt("lastLocalId", -210000);
             pushString = preferences.getString("pushString2", "");
             pushType = preferences.getInt("pushType", PushListenerController.PUSH_TYPE_FIREBASE);
@@ -891,6 +894,7 @@ public class SharedConfig {
         isWaitingForPasscodeEnter = false;
         allowScreenCapture = false;
         ghostMode = false;
+        keepDeletedMessages = false;
         textSelectionHintShows = 0;
         scheduledOrNoSoundHintShows = 0;
         scheduledOrNoSoundHintSeenAt = 0;

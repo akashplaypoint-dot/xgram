@@ -125,6 +125,8 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
     @Keep
     private int ghostModeRow;
     private int ghostDetailRow;
+    private int keepDeletedRow;
+    private int keepDeletedDetailRow;
     private int groupsRow;
     private int groupsDetailRow;
     private int securitySectionRow;
@@ -516,6 +518,12 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
                 if (view instanceof TextCheckCell) {
                     ((TextCheckCell) view).setChecked(SharedConfig.ghostMode);
                 }
+            } else if (position == keepDeletedRow) {
+                SharedConfig.keepDeletedMessages = !SharedConfig.keepDeletedMessages;
+                SharedConfig.saveConfig();
+                if (view instanceof TextCheckCell) {
+                    ((TextCheckCell) view).setChecked(SharedConfig.keepDeletedMessages);
+                }
             } else if (position == secretWebpageRow) {
                 if (getMessagesController().secretWebpagePreview == 1) {
                     getMessagesController().secretWebpagePreview = 0;
@@ -778,6 +786,8 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
         groupsRow = rowCount++;
         ghostModeRow = rowCount++;
         ghostDetailRow = rowCount++;
+        keepDeletedRow = rowCount++;
+        keepDeletedDetailRow = rowCount++;
         privacyShadowRow = rowCount++;
 
         if (getMessagesController().autoarchiveAvailable || getUserConfig().isPremium()) {
@@ -1064,7 +1074,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
                     position == newChatsRow && !getContactsController().getLoadingGlobalSettings() ||
                     position == emailLoginRow || position == paymentsClearRow || position == secretMapRow ||
                     position == contactsSyncRow || position == passportRow || position == contactsDeleteRow ||
-                    position == contactsSuggestRow || position == autoDeleteMesages || position == botsBiometryRow || position == ghostModeRow;
+                    position == contactsSuggestRow || position == autoDeleteMesages || position == botsBiometryRow || position == ghostModeRow || position == keepDeletedRow;
         }
 
         @Override
@@ -1272,6 +1282,8 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
                         privacyCell.setText(getString("PrivacyBotsInfo", R.string.PrivacyBotsInfo));
                     } else if (position == ghostDetailRow) {
                         privacyCell.setText(getString(R.string.GhostModeInfo));
+                    } else if (position == keepDeletedDetailRow) {
+                        privacyCell.setText(getString(R.string.KeepDeletedMessagesInfo));
                     } else if (position == privacyShadowRow) {
                         privacyCell.setText(getString(R.string.PrivacyInvitesInfo));
                     } else if (position == contactsDetailRow) {
@@ -1315,6 +1327,8 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
                         textCheckCell.setTextAndCheck(getString("ArchiveAndMute", R.string.ArchiveAndMute), archiveChats, false);
                     } else if (position == ghostModeRow) {
                         textCheckCell.setTextAndValueAndCheck(getString(R.string.GhostMode), getString(R.string.GhostModeSubtitle), SharedConfig.ghostMode, true, false);
+                    } else if (position == keepDeletedRow) {
+                        textCheckCell.setTextAndValueAndCheck(getString(R.string.KeepDeletedMessages), getString(R.string.KeepDeletedMessagesSubtitle), SharedConfig.keepDeletedMessages, true, false);
                     }
                     break;
                 case 5:
@@ -1424,11 +1438,11 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
                     position == deleteAccountRow || position == webSessionsRow || position == groupsRow || position == paymentsClearRow ||
                     position == secretMapRow || position == contactsDeleteRow || position == botsBiometryRow) {
                 return 0;
-            } else if (position == privacyShadowRow || position == deleteAccountDetailRow || position == groupsDetailRow || position == sessionsDetailRow || position == secretDetailRow || position == botsDetailRow || position == contactsDetailRow || position == newChatsSectionRow || position == ghostDetailRow) {
+            } else if (position == privacyShadowRow || position == deleteAccountDetailRow || position == groupsDetailRow || position == sessionsDetailRow || position == secretDetailRow || position == botsDetailRow || position == contactsDetailRow || position == newChatsSectionRow || position == ghostDetailRow || position == keepDeletedDetailRow) {
                 return 1;
             } else if (position == securitySectionRow || position == advancedSectionRow || position == privacySectionRow || position == secretSectionRow || position == botsSectionRow || position == contactsSectionRow || position == newChatsHeaderRow) {
                 return 2;
-            } else if (position == secretWebpageRow || position == contactsSyncRow || position == contactsSuggestRow || position == newChatsRow || position == ghostModeRow) {
+            } else if (position == secretWebpageRow || position == contactsSyncRow || position == contactsSuggestRow || position == newChatsRow || position == ghostModeRow || position == keepDeletedRow) {
                 return 3;
             } else if (position == botsAndWebsitesShadowRow) {
                 return 4;
