@@ -1863,7 +1863,8 @@ public class TranslateAlert2 extends BottomSheet implements NotificationCenter.N
     }
 
     public static String getToLanguage() {
-        return MessagesController.getGlobalMainSettings().getString("translate_to_language", LocaleController.getInstance().getCurrentLocale().getLanguage());
+        // Xgram: translate into Bangla by default (user can pick another language in the translate popup)
+        return MessagesController.getGlobalMainSettings().getString("translate_to_language", "bn");
     }
 
     public static void setToLanguage(String toLang) {

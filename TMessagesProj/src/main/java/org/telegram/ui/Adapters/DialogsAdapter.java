@@ -44,6 +44,7 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.UserObject;
+import org.telegram.messenger.XgramPromotedChannel;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.ConnectionsManager;
@@ -62,6 +63,7 @@ import org.telegram.ui.Cells.DialogsRequestedEmptyCell;
 import org.telegram.ui.Cells.GraySectionCell;
 import org.telegram.ui.Cells.HeaderCell;
 import org.telegram.ui.Cells.ProfileSearchCell;
+import org.telegram.ui.Cells.PromotedChannelCell;
 import org.telegram.ui.Cells.RequestPeerRequirementsCell;
 import org.telegram.ui.Cells.ShadowSectionCell;
 import org.telegram.ui.Cells.TextCell;
@@ -111,7 +113,8 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
             VIEW_TYPE_GRAY_SECTION = 20,
             VIEW_TYPE_FORWARD_TO_STORIES_CELL = 21,
             VIEW_TYPE_HEADER_3 = 22,
-            VIEW_TYPE_DIALOG_COMMUNITY = 23;
+            VIEW_TYPE_DIALOG_COMMUNITY = 23,
+            VIEW_TYPE_PROMOTED = 24;
 
     private Context mContext;
     private ArchiveHintCell archiveHintCell;
@@ -144,6 +147,8 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
 
     private DialogsPreloader preloader;
     private boolean forceShowEmptyCell;
+    private boolean promotedResolveRequested;
+    private boolean promotedShown;
 
     private DialogsActivity parentFragment;
     private boolean isTransitionSupport;
@@ -183,6 +188,9 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
     }
 
     public int fixPosition(int position) {
+        if (promotedShown) {
+            position--;
+        }
         if (hasChatlistHint) {
             position--;
         }
@@ -385,6 +393,8 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
             this.emptyType = viewTypeEmpty;
             if (viewTypeEmpty == VIEW_TYPE_LAST_EMPTY) {
                 stableId = 1;
+            } else if (viewTypeEmpty == VIEW_TYPE_PROMOTED) {
+                stableId = 6;
             } else {
                 if (viewType == VIEW_TYPE_ARCHIVE_FULLSCREEN) {
                     stableId = 5;
@@ -877,6 +887,15 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
             case VIEW_TYPE_FOLDER_UPDATE_HINT:
                 view = new DialogsHintCell(mContext);
                 break;
+            case VIEW_TYPE_PROMOTED: {
+                PromotedChannelCell promotedCell = new PromotedChannelCell(mContext);
+                promotedCell.setDelegate(() -> {
+                    XgramPromotedChannel.dismiss();
+                    notifyDataSetChanged();
+                });
+                view = promotedCell;
+                break;
+            }
             case VIEW_TYPE_STORIES: {
                 view = new View(mContext) {
                     @Override
@@ -926,6 +945,11 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
     @Override
     public void onBindViewHolder(RecyclerView.ViewHolder holder, int i) {
         switch (holder.getItemViewType()) {
+            case VIEW_TYPE_PROMOTED: {
+                PromotedChannelCell cell = (PromotedChannelCell) holder.itemView;
+                cell.setData(XgramPromotedChannel.getChat(currentAccount));
+                break;
+            }
             case VIEW_TYPE_FORWARD_TO_STORIES_CELL: {
                 TLRPC.Dialog nextDialog = (TLRPC.Dialog) getItem(i + 1);
 
@@ -1604,6 +1628,7 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
 
     private void updateItemListForCommunity() {
         itemInternals.clear();
+        promotedShown = false;
         updateHasHints();
 
         MessagesController messagesController = MessagesController.getInstance(currentAccount);
@@ -1747,6 +1772,22 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
             itemInternals.add(new ItemInternal(VIEW_TYPE_REQUIREMENTS));
         }
 
+        // Xgram promoted channel (AD) row: only on the main All-chats list,
+        // above regular dialogs (including Archived Chats). Never in search,
+        // folders, select/forward modes, or the archive.
+        if (dialogsCount > 0 && XgramPromotedChannel.isEnabled() && !XgramPromotedChannel.isDismissed()
+                && dialogsType == DialogsActivity.DIALOGS_TYPE_DEFAULT && folderId == 0
+                && !isOnlySelect && communityId == 0 && !collapsedView
+                && parentFragment != null && !parentFragment.isArchive() && !parentFragment.isReplyTo) {
+            if (XgramPromotedChannel.getChat(currentAccount) != null) {
+                promotedShown = true;
+                itemInternals.add(new ItemInternal(VIEW_TYPE_PROMOTED));
+            } else if (!promotedResolveRequested) {
+                promotedResolveRequested = true;
+                XgramPromotedChannel.ensureResolved(currentAccount, this::notifyDataSetChanged);
+            }
+        }
+
         if (collapsedView || isTransitionSupport) {
             for (int k = 0; k < array.size(); k++) {
                 if (dialogsType == 2 && array.get(k) instanceof DialogsActivity.DialogsHeader) {
@@ -1873,3 +1914,4 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
 
     }
 }
+

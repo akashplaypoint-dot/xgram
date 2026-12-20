@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">Telegram</string>
-    <string name="AppNameBeta">Telegram Beta</string>
+    <string name="AppName">Xgram</string>
+    <string name="AppNameBeta">Xgram Beta</string>
     <string name="LanguageName">English</string>
     <string name="English">English</string>
     <string name="LanguageNameInEnglish">English</string>
@@ -173,7 +173,7 @@
     <string name="NoResultFoundFor">No results found for \"%s\".</string>
     <string name="NoResultFoundForTag">No results found for %s</string>
     <string name="NoResultFoundFor2">There were no results for \"%s\".\nTry a new search.</string>
-    <string name="NoChats">Welcome to Telegram</string>
+    <string name="NoChats">Welcome to Xgram</string>
     <string name="RecentlyViewed">Recently viewed</string>
     <string name="RecentlyViewedHide">HIDE</string>
     <string name="NoChatsHelp">Start messaging by tapping the pencil button in the bottom right corner.</string>
@@ -335,11 +335,11 @@
     <string name="Superscript">Superscript</string>
     <string name="Regular">Regular</string>
     <string name="FormattedDate">Date</string>
-    <string name="ContactsPermissionAlert">**Telegram** needs access to your contacts so that you can connect with your friends across all your devices. Your contacts will be continuously synced with Telegram\'s heavily encrypted cloud servers.</string>
+    <string name="ContactsPermissionAlert">**Xgram** needs access to your contacts so that you can connect with your friends across all your devices. Your contacts will be continuously synced with Telegram\'s heavily encrypted cloud servers.</string>
     <string name="ContactsPermissionAlertNotNow">Not now</string>
     <string name="ContactsPermissionAlertContinue">Continue</string>
     <string name="NotificationsPermissionAlertTitle">Turn on notifications</string>
-    <string name="NotificationsPermissionAlertSubtitle">Please allow Telegram to send you notifications to stay in touch with your friends and family.</string>
+    <string name="NotificationsPermissionAlertSubtitle">Please allow Xgram to send you notifications to stay in touch with your friends and family.</string>
     <string name="NotificationsPermissionAlert1">Get notified about new messages</string>
     <string name="NotificationsPermissionAlert2">Learn when you are mentioned in groups</string>
     <string name="NotificationsPermissionAlert3">Mute specific chats and types of chats</string>
@@ -421,7 +421,7 @@
     <string name="ImportedInfo">This message was imported from another app. We can\'t guarantee it\'s real.</string>
     <string name="ImportUploading">Importing messages and media... **%d%%**</string>
     <string name="ImportImportingTitle">Importing chat</string>
-    <string name="ImportImportingInfo">Please keep Telegram open\nuntil the import is completed.</string>
+    <string name="ImportImportingInfo">Please keep Xgram open\nuntil the import is completed.</string>
     <string name="ImportCount">%1$s of %2$s</string>
     <string name="ImportDone">Done</string>
     <string name="ImportDoneTitle">Chat imported successfully!</string>
@@ -1915,7 +1915,7 @@
     <string name="NewMessageTitle">New Message</string>
     <string name="InviteFriendsHelp">Select contacts to invite them to Telegram</string>
     <string name="InviteToTelegram">INVITE TO TELEGRAM</string>
-    <string name="ShareTelegram2">Share Telegram</string>
+    <string name="ShareTelegram2">Share Xgram</string>
     <string name="UpdateContactsTitle">Update contacts?</string>
     <string name="UpdateContactsMessage">Telegram has detected many unsynced contacts, would you like to sync them now? Choose \'OK\' if you\'re using your own device, SIM card and Google account.</string>
     <string name="SortedByName">Sorted by name</string>
@@ -3600,6 +3600,12 @@
     <string name="PrivacySettings">Privacy and Security</string>
     <string name="PrivacyTitle">Privacy</string>
     <string name="PrivacyLastSeen">Last Seen &amp; Online</string>
+    <string name="GhostMode">Ghost Mode</string>
+    <string name="GhostModeSubtitle">Hide online status, typing and read receipts</string>
+    <string name="GhostModeInfo">When Ghost Mode is on, Xgram does not report you as online, does not send typing indicators, and does not send read receipts. Chats still appear as read on this device. Sending a message will still show your activity.</string>
+    <string name="KeepDeletedMessages">Keep Deleted Messages</string>
+    <string name="KeepDeletedMessagesSubtitle">Keep messages others delete on this device</string>
+    <string name="KeepDeletedMessagesInfo">When this is on, messages deleted by other people stay visible on this device. Only messages already received here can be kept, secret chats are not affected, and deleted media may still disappear. Deleting messages yourself still works normally.</string>
     <string name="PrivacyMessagesContactsAndPremium">My Contacts and Premium users</string>
     <string name="PrivacyMessages">Messages</string>
     <string name="PrivacyMessagesInfo">You can restrict incoming messages to only contacts and Premium users.\n\n**What is Telegram Premium?**</string>
@@ -11679,4 +11685,32 @@
     <string name="FpnvConsentSimSlot">SIM Slot</string>
     <string name="FpnvConsentSimSlotValue">SIM %1$d</string>
     <string name="FpnvConsentPhoneNumber">Phone Number</string>
+    <string name="Reels">Reels</string>
+    <string name="ReelsLoading">Loading reels...</string>
+    <string name="ReelsEmpty">No videos found. Check your connection and try again.</string>
+    <string name="ReelsOpenPost">Open</string>
+    <string name="MusicLoading">Loading music...</string>
+    <string name="MusicEmpty">No music found. Check your connection and try again.</string>
+    <string name="PromotedAdBadge">AD</string>
+    <string name="PromotedHide">Hide promoted channel</string>
+    <string name="DemoTryButton">Try Demo — no account needed</string>
+    <string name="DemoTitle">Xgram Demo</string>
+    <string name="DemoTabChats">Chats</string>
+    <string name="DemoTabMusic">Music</string>
+    <string name="DemoTabProfile">Profile</string>
+    <string name="DemoBanner">Demo Mode — sample data only. Login to chat for real.</string>
+    <string name="DemoSampleChat">sample conversation</string>
+    <string name="DemoComposerHint">Login to send real messages</string>
+    <string name="DemoReelsHint">Swipe up/down · sample reel, login for real videos</string>
+    <string name="DemoMusicNote">Demo playback · login for real music</string>
+    <string name="DemoGuestName">Guest (Demo)</string>
+    <string name="DemoGuestSub">Exploring Xgram without an account</string>
+    <string name="DemoFeatureGhost">Hide online status, typing and read receipts</string>
+    <string name="DemoFeatureAntiDelete">Deleted messages stay visible for you</string>
+    <string name="DemoFeatureTranslator">Translate any message to Bangla in one tap</string>
+    <string name="DemoFeatureReelsMusic">Short videos and music from public channels</string>
+    <string name="DemoThemeTitle">Xgram theme accent</string>
+    <string name="DemoLoginCta">Create account / Login</string>
 </resources>
+
+

@@ -105,6 +105,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
     private TextView switchLanguageTextView;
     private GradientDrawable startMessagingButtonBackground;
     private TextView startMessagingButton;
+    private TextView demoButton;
     private FrameLayout frameLayout2;
     private FrameLayout frameContainerView;
 
@@ -190,6 +191,11 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                 y = oneFourth * 3 + (oneFourth - startMessagingButton.getMeasuredHeight()) / 2;
                 x = (getMeasuredWidth() - startMessagingButton.getMeasuredWidth()) / 2;
                 startMessagingButton.layout(x, y, x + startMessagingButton.getMeasuredWidth(), y + startMessagingButton.getMeasuredHeight());
+                if (demoButton != null) {
+                    int demoX = (getMeasuredWidth() - demoButton.getMeasuredWidth()) / 2;
+                    int demoY = y + startMessagingButton.getMeasuredHeight() + dp(12);
+                    demoButton.layout(demoX, demoY, demoX + demoButton.getMeasuredWidth(), demoY + demoButton.getMeasuredHeight());
+                }
                 y -= dp(30);
                 x = (getMeasuredWidth() - switchLanguageTextView.getMeasuredWidth()) / 2;
                 switchLanguageTextView.layout(x, y - switchLanguageTextView.getMeasuredHeight(), x + switchLanguageTextView.getMeasuredWidth(), y);
@@ -396,6 +402,22 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         switchLanguageTextView.setGravity(Gravity.CENTER);
         switchLanguageTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
         frameContainerView.addView(switchLanguageTextView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 30, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL, 0, 0, 0, 20));
+        demoButton = new TextView(context);
+        demoButton.setText(LocaleController.getString(R.string.DemoTryButton));
+        demoButton.setGravity(Gravity.CENTER);
+        demoButton.setTypeface(AndroidUtilities.bold());
+        demoButton.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
+        demoButton.setTextColor(0xFF5B4BD6);
+        demoButton.setPadding(dp(34), 0, dp(34), 0);
+        GradientDrawable demoButtonBackground = new GradientDrawable();
+        demoButtonBackground.setColor(0x1A5B4BD6);
+        demoButtonBackground.setStroke(dp(1), 0xFF5B4BD6);
+        demoButtonBackground.setCornerRadius(dp(24));
+        demoButton.setBackground(demoButtonBackground);
+        ScaleStateListAnimator.apply(demoButton, .02f, 1.2f);
+        frameContainerView.addView(demoButton, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM, 16, 0, 16, 16));
+        demoButton.setOnClickListener(view -> presentFragment(new DemoActivity()));
+
         switchLanguageTextView.setOnClickListener(v -> {
             if (startPressed || localeInfo == null) {
                 return;
@@ -1090,3 +1112,4 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         return ColorUtils.calculateLuminance(color) > 0.7f;
     }
 }
+

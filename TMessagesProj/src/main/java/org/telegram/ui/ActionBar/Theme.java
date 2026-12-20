@@ -1676,9 +1676,9 @@ public class Theme {
             if (isDark != UNKNOWN) {
                 return isDark == DARK;
             }
-            if ("Dark Blue".equals(name) || "Night".equals(name)) {
+            if ("Dark Blue".equals(name) || "Night".equals(name) || "Xgram Dark".equals(name)) {
                 isDark = DARK;
-            } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name)) {
+            } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Xgram".equals(name)) {
                 isDark = LIGHT;
             }
             if (isDark == UNKNOWN) {
@@ -4097,6 +4097,57 @@ public class Theme {
         sortAccents(themeInfo);
         themes.add(themeInfo);
         themesDict.put("Night", themeInfo);
+
+        // Xgram built-in themes: indigo/violet/cyan identity matching the launcher icon.
+        // They become the fresh-install defaults below; a theme the user already
+        // picked is still restored from preferences further down.
+        themeInfo = new ThemeInfo();
+        themeInfo.name = "Xgram";
+        themeInfo.assetName = "xgram.attheme";
+        themeInfo.previewBackgroundColor = 0xffcfc8f5;
+        themeInfo.previewInColor = 0xffffffff;
+        themeInfo.previewOutColor = 0xff6d5df0;
+        themeInfo.sortIndex = 0;
+        themeInfo.setAccentColorOptions(
+                new int[]    { 0xFF5B4BD6, 0xFF7C3AED, 0xFF0891B2, 0xFFDB2777 },
+                new int[]    { 0xFF5B4BD6, 0xFF7C3AED, 0xFF0891B2, 0xFFDB2777 },
+                new int[]    { 0xFF7C3AED, 0xFF0891B2, 0xFF22D3EE, 0xFF7C3AED },
+                new int[]    { 0xFFCFC8F5, 0xFFDDD0F7, 0xFFC4E6F2, 0xFFF6D3E4 },
+                new int[]    { 0xFFBFE6F2, 0xFFC9D8F7, 0xFFD2D0F5, 0xFFE4D0F5 },
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+                );
+        sortAccents(themeInfo);
+        themes.add(currentDayTheme = defaultTheme = themeInfo);
+        themesDict.put("Xgram", themeInfo);
+
+        themeInfo = new ThemeInfo();
+        themeInfo.name = "Xgram Dark";
+        themeInfo.assetName = "xgramdark.attheme";
+        themeInfo.previewBackgroundColor = 0xff14102e;
+        themeInfo.previewInColor = 0xff241d4d;
+        themeInfo.previewOutColor = 0xff6d5df0;
+        themeInfo.sortIndex = 6;
+        themeInfo.setAccentColorOptions(
+                new int[]    { 0xFF8B7CF0, 0xFFA78BFA, 0xFF22D3EE, 0xFFF472B6 },
+                new int[]    { 0xFF5B4BD6, 0xFF7C3AED, 0xFF0E7490, 0xFFBE185D },
+                new int[]    { 0xFF7C3AED, 0xFF0891B2, 0xFF06B6D4, 0xFF7C3AED },
+                new int[]    { 0xFF14102E, 0xFF1B1030, 0xFF0A1E2E, 0xFF24101E },
+                new int[]    { 0xFF0B2233, 0xFF120E33, 0xFF14102E, 0xFF180E2E },
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+                );
+        sortAccents(themeInfo);
+        themes.add(themeInfo);
+        themesDict.put("Xgram Dark", currentNightTheme = themeInfo);
 
         String themesString = themeConfig.getString("themes2", null);
 
