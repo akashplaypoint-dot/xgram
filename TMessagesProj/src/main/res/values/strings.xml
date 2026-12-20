@@ -3600,6 +3600,9 @@
     <string name="PrivacySettings">Privacy and Security</string>
     <string name="PrivacyTitle">Privacy</string>
     <string name="PrivacyLastSeen">Last Seen &amp; Online</string>
+    <string name="GhostMode">Ghost Mode</string>
+    <string name="GhostModeSubtitle">Hide online status, typing and read receipts</string>
+    <string name="GhostModeInfo">When Ghost Mode is on, Xgram does not report you as online, does not send typing indicators, and does not send read receipts. Chats still appear as read on this device. Sending a message will still show your activity.</string>
     <string name="PrivacyMessagesContactsAndPremium">My Contacts and Premium users</string>
     <string name="PrivacyMessages">Messages</string>
     <string name="PrivacyMessagesInfo">You can restrict incoming messages to only contacts and Premium users.\n\n**What is Telegram Premium?**</string>

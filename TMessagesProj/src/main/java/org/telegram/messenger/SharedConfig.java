@@ -237,6 +237,7 @@ public class SharedConfig {
 
     public static boolean saveIncomingPhotos;
     public static boolean allowScreenCapture;
+    public static boolean ghostMode;
     public static int lastPauseTime;
     public static boolean isWaitingForPasscodeEnter;
     public static boolean useFingerprintLock = true;
@@ -454,6 +455,7 @@ public class SharedConfig {
                 editor.putBoolean("useFingerprint", useFingerprintLock);
                 editor.putBoolean("walletUseFingerprintLock", walletUseFingerprintLock);
                 editor.putBoolean("allowScreenCapture", allowScreenCapture);
+                editor.putBoolean("ghostMode", ghostMode);
                 editor.putString("pushString2", pushString);
                 editor.putInt("pushType", pushType);
                 editor.putBoolean("pushStatSent", pushStatSent);
@@ -533,6 +535,7 @@ public class SharedConfig {
             useFingerprintLock = preferences.getBoolean("useFingerprint", true);
             walletUseFingerprintLock = preferences.getBoolean("walletUseFingerprintLock", true);
             allowScreenCapture = preferences.getBoolean("allowScreenCapture", false);
+            ghostMode = preferences.getBoolean("ghostMode", false);
             lastLocalId = preferences.getInt("lastLocalId", -210000);
             pushString = preferences.getString("pushString2", "");
             pushType = preferences.getInt("pushType", PushListenerController.PUSH_TYPE_FIREBASE);
@@ -887,6 +890,7 @@ public class SharedConfig {
         walletUseFingerprintLock = true;
         isWaitingForPasscodeEnter = false;
         allowScreenCapture = false;
+        ghostMode = false;
         textSelectionHintShows = 0;
         scheduledOrNoSoundHintShows = 0;
         scheduledOrNoSoundHintSeenAt = 0;
