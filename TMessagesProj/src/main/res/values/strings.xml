@@ -11689,4 +11689,6 @@
     <string name="ReelsLoading">Loading reels...</string>
     <string name="ReelsEmpty">No videos found. Check your connection and try again.</string>
     <string name="ReelsOpenPost">Open</string>
+    <string name="MusicLoading">Loading music...</string>
+    <string name="MusicEmpty">No music found. Check your connection and try again.</string>
 </resources>
