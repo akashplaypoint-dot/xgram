@@ -81,7 +81,10 @@ public class RestrictedLanguagesSelectActivity extends BaseFragment implements N
             gotRestrictedLanguages = true;
         }
         if (restrictedLanguages == null) {
-            restrictedLanguages = Sets.newHashSet(LocaleController.getInstance().getCurrentLocaleInfo().pluralLangCode);
+            // Xgram: Bangla-first defaults -- only Bangla messages are "do not translate" by default,
+            // so the Translate button also appears for English (and other) messages when the app language is English.
+            // Users can change this list in Settings > Language > Do not translate.
+            restrictedLanguages = Sets.newHashSet("bn");
         }
         return restrictedLanguages;
     }
