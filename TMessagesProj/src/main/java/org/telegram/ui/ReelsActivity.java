@@ -88,6 +88,17 @@ public class ReelsActivity extends BaseFragment {
     private FrameLayout loadingView;
     private FrameLayout emptyView;
 
+    private boolean hasMainTabs;
+    private boolean resumed;
+
+    public ReelsActivity() {
+        super();
+    }
+
+    public ReelsActivity(Bundle args) {
+        super(args);
+    }
+
     private int pendingRequests;
     private boolean loading;
     private boolean loadingMore;
@@ -96,16 +107,21 @@ public class ReelsActivity extends BaseFragment {
 
     @Override
     public View createView(Context context) {
-        actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        actionBar.setTitle(LocaleController.getString(R.string.Reels));
-        actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
-            @Override
-            public void onItemClick(int id) {
-                if (id == -1) {
-                    finishFragment();
+        hasMainTabs = arguments != null && arguments.getBoolean("hasMainTabs", false);
+        if (!hasMainTabs) {
+            // Standalone screen (opened as its own fragment): show a back button.
+            // As a bottom-bar tab there is nowhere to go back to, so no back button.
+            actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+            actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
+                @Override
+                public void onItemClick(int id) {
+                    if (id == -1) {
+                        finishFragment();
+                    }
                 }
-            }
-        });
+            });
+        }
+        actionBar.setTitle(LocaleController.getString(R.string.Reels));
 
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setBackgroundColor(Color.BLACK);
@@ -343,7 +359,7 @@ public class ReelsActivity extends BaseFragment {
             }
         }
         ReelHolder holder = findHolder(position);
-        if (holder != null) {
+        if (holder != null && resumed) {
             holder.play();
         }
     }
@@ -359,6 +375,7 @@ public class ReelsActivity extends BaseFragment {
     @Override
     public void onPause() {
         super.onPause();
+        resumed = false;
         ReelHolder holder = findHolder(currentPosition);
         if (holder != null) {
             holder.pause();
@@ -368,6 +385,7 @@ public class ReelsActivity extends BaseFragment {
     @Override
     public void onResume() {
         super.onResume();
+        resumed = true;
         ReelHolder holder = findHolder(currentPosition);
         if (holder != null) {
             holder.play();
@@ -480,7 +498,8 @@ public class ReelsActivity extends BaseFragment {
             captionParams.topMargin = AndroidUtilities.dp(8);
             bottomLayout.addView(captionView, captionParams);
             root.addView(bottomLayout, LayoutHelper.createFrame(
-                    LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM, 16, 0, 84, 24));
+                    LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM, 16, 0, 84,
+                    hasMainTabs ? 24 + DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS : 24));
 
             LinearLayout actionsLayout = new LinearLayout(context);
             actionsLayout.setOrientation(LinearLayout.VERTICAL);
@@ -519,7 +538,8 @@ public class ReelsActivity extends BaseFragment {
             actionsLayout.addView(openButton, openParams);
 
             root.addView(actionsLayout, LayoutHelper.createFrame(
-                    LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM | Gravity.RIGHT, 0, 0, 12, 24));
+                    LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM | Gravity.RIGHT, 0, 0, 12,
+                    hasMainTabs ? 24 + DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS : 24));
         }
 
         private ImageView createActionButton(Context context, int drawableRes) {
@@ -566,7 +586,7 @@ public class ReelsActivity extends BaseFragment {
             }
             textureView.post(this::applyCenterCrop);
 
-            if (position == currentPosition) {
+            if (position == currentPosition && resumed) {
                 play();
             }
         }
