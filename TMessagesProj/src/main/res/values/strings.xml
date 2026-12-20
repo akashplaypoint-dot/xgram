@@ -11685,4 +11685,8 @@
     <string name="FpnvConsentSimSlot">SIM Slot</string>
     <string name="FpnvConsentSimSlotValue">SIM %1$d</string>
     <string name="FpnvConsentPhoneNumber">Phone Number</string>
+    <string name="Reels">Reels</string>
+    <string name="ReelsLoading">Loading reels...</string>
+    <string name="ReelsEmpty">No videos found. Check your connection and try again.</string>
+    <string name="ReelsOpenPost">Open</string>
 </resources>
