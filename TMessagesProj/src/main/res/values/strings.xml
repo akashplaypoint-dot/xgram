@@ -11693,5 +11693,24 @@
     <string name="MusicEmpty">No music found. Check your connection and try again.</string>
     <string name="PromotedAdBadge">AD</string>
     <string name="PromotedHide">Hide promoted channel</string>
+    <string name="DemoTryButton">Try Demo — no account needed</string>
+    <string name="DemoTitle">Xgram Demo</string>
+    <string name="DemoTabChats">Chats</string>
+    <string name="DemoTabMusic">Music</string>
+    <string name="DemoTabProfile">Profile</string>
+    <string name="DemoBanner">Demo Mode — sample data only. Login to chat for real.</string>
+    <string name="DemoSampleChat">sample conversation</string>
+    <string name="DemoComposerHint">Login to send real messages</string>
+    <string name="DemoReelsHint">Swipe up/down · sample reel, login for real videos</string>
+    <string name="DemoMusicNote">Demo playback · login for real music</string>
+    <string name="DemoGuestName">Guest (Demo)</string>
+    <string name="DemoGuestSub">Exploring Xgram without an account</string>
+    <string name="DemoFeatureGhost">Hide online status, typing and read receipts</string>
+    <string name="DemoFeatureAntiDelete">Deleted messages stay visible for you</string>
+    <string name="DemoFeatureTranslator">Translate any message to Bangla in one tap</string>
+    <string name="DemoFeatureReelsMusic">Short videos and music from public channels</string>
+    <string name="DemoThemeTitle">Xgram theme accent</string>
+    <string name="DemoLoginCta">Create account / Login</string>
 </resources>
+
 
