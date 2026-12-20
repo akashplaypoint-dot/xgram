@@ -11691,4 +11691,7 @@
     <string name="ReelsOpenPost">Open</string>
     <string name="MusicLoading">Loading music...</string>
     <string name="MusicEmpty">No music found. Check your connection and try again.</string>
+    <string name="PromotedAdBadge">AD</string>
+    <string name="PromotedHide">Hide promoted channel</string>
 </resources>
+

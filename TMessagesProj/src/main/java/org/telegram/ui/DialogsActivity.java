@@ -129,6 +129,7 @@ import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.UserObject;
 import org.telegram.messenger.Utilities;
+import org.telegram.messenger.XgramPromotedChannel;
 import org.telegram.messenger.XiaomiUtilities;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.messenger.utils.FBool;
@@ -7810,6 +7811,19 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 MessagesController.DialogFilter dialogFilter = getMessagesController().selectedDialogFilter[dialogsType == DIALOGS_TYPE_FOLDER1 ? 0 : 1];
                 filterId = dialogFilter == null ? 0 : dialogFilter.id;
             }
+            if (adapter.getItemViewType(position) == DialogsAdapter.VIEW_TYPE_PROMOTED) {
+                // Xgram promoted channel (AD) row: open the promoted channel.
+                if (actionBar.isActionModeShowed(null)) {
+                    return;
+                }
+                long promotedDialogId = XgramPromotedChannel.getDialogId();
+                if (promotedDialogId != 0) {
+                    Bundle args = new Bundle();
+                    args.putLong("dialog_id", promotedDialogId);
+                    presentFragment(new ChatActivity(args));
+                }
+                return;
+            }
             Object object = dialogsAdapter.getItem(position);
             if (delegate != null && dialogsAdapter.isAllowForwardAsStories() && adapter.getItemViewType(position) == DialogsAdapter.VIEW_TYPE_FORWARD_TO_STORIES_CELL) {
                 delegate.didSelectStories(this);
@@ -8220,6 +8234,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             return false;
         }
         if (adapter.getItemViewType(position) == DialogsAdapter.VIEW_TYPE_FORWARD_TO_STORIES_CELL) {
+            return false;
+        }
+        if (adapter.getItemViewType(position) == DialogsAdapter.VIEW_TYPE_PROMOTED) {
             return false;
         }
 
